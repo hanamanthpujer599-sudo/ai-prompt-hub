@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Navbar } from "./components/Navbar";
+import { AdsterraAds } from "./components/AdsterraAds";
 import { HomeView } from "./components/HomeView";
 import { StudioShell } from "./components/StudioShell";
 import { Footer } from "./components/Footer";
@@ -127,6 +128,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-[#09090B] text-zinc-100">
       <Navbar activePage={route.page} onNavigate={navigate} />
+      <AdsterraAds type="container" />
 
       <main className="flex-1">
         {route.page === "home" && (
@@ -231,7 +233,7 @@ export default function App() {
           </StudioShell>
         )}
       </main>
-
+<AdsterraAds type="banner" />
       <Footer onNavigate={navigate} />
     </div>
   );
