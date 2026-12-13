@@ -1,0 +1,6 @@
+{
+  "name": "AI Prompt Hub",
+  "description": "A multi-studio AI creative platform featuring AI Chat, Image Studio, Video Studio, Photo Editor, Writing Studio, Voice Studio, AI Browsing, and an interactive Prompt Library.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
