@@ -1,0 +1,35 @@
+name: Extract AI Prompt Hub project
+
+on:
+  push:
+    paths:
+      - "ai-prompt-hub.zip"
+      - ".github/workflows/extract-project.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract project files
+        run: |
+          test -f ai-prompt-hub.zip
+          mkdir -p /tmp/ai-prompt-hub
+          unzip -o ai-prompt-hub.zip -d /tmp/ai-prompt-hub
+          cp -a /tmp/ai-prompt-hub/. .
+          rm -f ai-prompt-hub.zip
+
+      - name: Commit extracted project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Add AI Prompt Hub project files"
+            git push
+          fi
