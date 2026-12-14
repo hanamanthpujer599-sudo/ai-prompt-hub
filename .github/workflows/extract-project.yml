@@ -1,3 +1,4 @@
+
 name: Extract AI Prompt Hub project
 
 on:
@@ -12,6 +13,7 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -21,7 +23,17 @@ jobs:
           test -f ai-prompt-hub.zip
           mkdir -p /tmp/ai-prompt-hub
           unzip -o ai-prompt-hub.zip -d /tmp/ai-prompt-hub
-          cp -a /tmp/ai-prompt-hub/. .
+
+          chmod -R u+rwX /tmp/ai-prompt-hub
+
+          sudo apt-get update
+          sudo apt-get install -y rsync
+
+          rsync -rlt \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            /tmp/ai-prompt-hub/ ./
+
           rm -f ai-prompt-hub.zip
 
       - name: Commit extracted project
